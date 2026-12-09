@@ -24,7 +24,14 @@ import {
   serverTimestamp,
   updateDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { Capacitor } from "@capacitor/core";
 
+import {
+  AdMob,
+  AdmobConsentStatus,
+  BannerAdSize,
+  BannerAdPosition
+} from "@capacitor-community/admob";
 /* Firebase Configuration */
 const firebaseConfig = {
   apiKey: "AIzaSyDiko4F-6G7RVDprtw4PqZJPiZewnTjNEk",
@@ -50,7 +57,12 @@ let timerInterval = null;
 let timerRunning = false;
 
 const GUEST_STORAGE_KEY = "ic_guest_workouts_v1";
+/* AdMob Test IDs */
+const ADMOB_TEST_BANNER_ID =
+  "ca-app-pub-3940256099942544/6300978111";
 
+const ADMOB_TEST_INTERSTITIAL_ID =
+  "ca-app-pub-3940256099942544/1033173712";
 /* Exercise Library */
 const exercises = [
   {
@@ -1408,7 +1420,54 @@ $("settingsTheme").addEventListener("click", toggleTheme);
 /* Language Buttons */
 $("langBtn").addEventListener("click", toggleLang);
 $("settingsLang").addEventListener("click", toggleLang);
+/* AdMob Initialization */
+let admobInitialized = false;
+let bannerShown = false;
 
+async function startNativeAds() {
+  if (
+    !Capacitor.isNativePlatform() ||
+    Capacitor.getPlatform() !== "android"
+  ) {
+    return;
+  }
+
+  try {
+    let consentInfo = await AdMob.requestConsentInfo();
+
+    if (
+      consentInfo.isConsentFormAvailable &&
+      consentInfo.status === AdmobConsentStatus.REQUIRED
+    ) {
+      consentInfo = await AdMob.showConsentForm();
+    }
+
+    if (!consentInfo.canRequestAds) {
+      return;
+    }
+
+    if (!admobInitialized) {
+      await AdMob.initialize();
+      admobInitialized = true;
+    }
+
+    if (!bannerShown) {
+      await AdMob.showBanner({
+        adId: ADMOB_TEST_BANNER_ID,
+        adSize: BannerAdSize.ADAPTIVE_BANNER,
+        position: BannerAdPosition.BOTTOM_CENTER,
+        margin: 0,
+        isTesting: true
+      });
+
+      bannerShown = true;
+      document.body.classList.add("has-admob-banner");
+    }
+
+  } catch (error) {
+    console.error("AdMob error:", error);
+  }
+}
 /* Initial Setup */
 if (localStorage.getItem("ic_theme") === "light") {
   document.body.classList.add("light");
