@@ -638,6 +638,8 @@ function showApp() {
   $("splash").classList.add("hidden");
   $("authView").classList.add("hidden");
   $("appView").classList.remove("hidden");
+
+  void startNativeAds();
 }
 
 function showAuth() {
