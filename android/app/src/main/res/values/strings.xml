@@ -1,7 +1,9 @@
+
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">IRON CLUB</string>
     <string name="title_activity_main">IRON CLUB</string>
     <string name="package_name">com.ironclub.app</string>
     <string name="custom_url_scheme">com.ironclub.app</string>
+    <string name="admob_app_id">ca-app-pub-5489218582376229~3795766898</string>
 </resources>
