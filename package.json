@@ -1,3 +1,4 @@
+
 {
   "name": "iron-club",
   "version": "1.0.0",
@@ -12,6 +13,7 @@
     "@capacitor/android": "^7.4.3",
     "@capacitor/cli": "^7.4.3",
     "@capacitor/core": "^7.4.3",
+    "@capacitor-community/admob": "^7.0.0",
     "firebase": "^10.14.1"
   },
   "devDependencies": {
