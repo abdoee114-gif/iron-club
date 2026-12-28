@@ -72,101 +72,140 @@
     </header>
 
     <main class="main">
-      <section id="homePage" class="page active">
-        <div class="hero">
-          <div class="hero-copy">
-            <p class="eyebrow" data-i18n="today">ابدأ يومك بقوة</p>
-            <h1 data-i18n="trainSmart">تمرّن بذكاء.<br>تابع تقدمك.</h1>
-            <p data-i18n="heroSub">كل تمرين تسجّله هو خطوة للأمام.</p>
-
-            <div class="hero-actions">
-              <button class="btn primary" data-go="workoutPage" data-i18n="logWorkout">سجّل تمرينك</button>
-              <button class="btn secondary" data-go="libraryPage" data-i18n="exerciseLibrary">مكتبة التمارين</button>
-            </div>
+      <section id="homePage" class="page active home-dashboard">
+        <div class="home-welcome-row">
+          <div>
+            <p class="eyebrow" data-i18n="homeEyebrow">مساحتك الرياضية تبدأ من هنا</p>
+            <h1 data-i18n="homeGreeting">جاهز تحقق إنجاز جديد؟</h1>
+            <p class="muted" data-i18n="homeSub">خطوة صغيرة اليوم تصنع فرقاً مع الاستمرار.</p>
           </div>
+          <div class="home-avatar" aria-hidden="true">IC</div>
         </div>
 
-        <div class="section-heading">
+        <div class="home-hero-card">
+          <div class="home-hero-overlay"></div>
+          <div class="home-hero-content">
+            <span class="hero-pill"><span class="live-dot"></span><span data-i18n="homeToday">تحدي نفسك اليوم</span></span>
+            <h2 data-i18n="homeHeroTitle">قوتك تُبنى<br>جلسة بعد جلسة.</h2>
+            <p data-i18n="homeHeroSub">سجّل تمرينك، تابع تقدمك، وخلّي كل إنجاز يقربك من هدفك.</p>
+            <button class="btn primary" data-go="workoutPage"><span>＋</span><span data-i18n="homeStartWorkout">ابدأ تمرينك</span></button>
+          </div>
+          <div class="hero-watermark" aria-hidden="true">IRON<br><b>CLUB</b></div>
+        </div>
+
+        <div class="section-heading home-section-heading">
           <div>
             <p class="eyebrow" data-i18n="overview">نظرة عامة</p>
-            <h2 data-i18n="yourProgress">تقدمك</h2>
+            <h2 data-i18n="homeYourActivity">نشاطك الرياضي</h2>
           </div>
+          <span class="section-caption" data-i18n="homeLiveStats">يتحدث مع تسجيلاتك</span>
         </div>
 
-        <div class="stats-grid">
-          <article class="stat-card">
+        <div class="stats-grid home-stats-grid">
+          <article class="stat-card home-stat-card">
+            <span class="stat-icon">🏋️</span>
             <span data-i18n="workouts">التمارين</span>
             <strong id="workoutCount">0</strong>
             <small data-i18n="loggedSessions">جلسات مسجلة</small>
           </article>
-
-          <article class="stat-card">
+          <article class="stat-card home-stat-card">
+            <span class="stat-icon">📅</span>
             <span data-i18n="thisWeek">هذا الأسبوع</span>
             <strong id="weekCount">0</strong>
             <small data-i18n="sessions">جلسات</small>
           </article>
-
-          <article class="stat-card">
+          <article class="stat-card home-stat-card">
+            <span class="stat-icon">⏱️</span>
             <span data-i18n="totalMinutes">الدقائق</span>
             <strong id="totalMinutes">0</strong>
             <small data-i18n="trainingTime">وقت التمرين</small>
           </article>
         </div>
 
-        <div class="section-heading">
+        <div class="home-week-card panel">
+          <div class="week-card-top">
+            <div>
+              <p class="eyebrow" data-i18n="homeWeeklyGoal">الاستمرارية تصنع الفرق</p>
+              <h3 data-i18n="homeWeeklyTitle">نشاط هذا الأسبوع</h3>
+            </div>
+            <div class="week-count-badge"><strong id="weekProgressCount">0</strong><small data-i18n="sessions">جلسات</small></div>
+          </div>
+          <div class="progress-track"><span id="weekProgressBar"></span></div>
+          <p class="muted week-footnote" data-i18n="homeWeeklyNote">سجّل جلساتك الرياضية لمتابعة نشاطك الأسبوعي.</p>
+        </div>
+
+        <div class="section-heading home-section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="homeShortcuts">اختصارات</p>
+            <h2 data-i18n="homeExplore">استكشف IRON CLUB</h2>
+          </div>
+        </div>
+        <div class="home-feature-grid">
+          <button class="home-feature-card feature-workout" data-go="workoutPage">
+            <span class="feature-icon">＋</span><b data-i18n="logWorkout">سجّل تمرينك</b><small data-i18n="homeFeatureWorkout">وثّق مجموعاتك وتكراراتك</small><span class="feature-arrow">↗</span>
+          </button>
+          <button class="home-feature-card feature-library" data-go="libraryPage">
+            <span class="feature-icon">▤</span><b data-i18n="exerciseLibrary">مكتبة التمارين</b><small data-i18n="homeFeatureLibrary">تعلّم الحركات الصحيحة</small><span class="feature-arrow">↗</span>
+          </button>
+          <button class="home-feature-card feature-timer" data-go="timerPage">
+            <span class="feature-icon">◷</span><b data-i18n="restTimer">مؤقت الراحة</b><small data-i18n="homeFeatureTimer">نظّم وقت الراحة</small><span class="feature-arrow">↗</span>
+          </button>
+          <button class="home-feature-card feature-energy" data-go="caloriePage">
+            <span class="feature-icon">✦</span><b data-i18n="energyCalc">تقدير طاقة التمرين</b><small data-i18n="homeFeatureEnergy">افهم نشاطك بصورة تقريبية</small><span class="feature-arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="section-heading home-section-heading recent-heading">
           <div>
             <p class="eyebrow" data-i18n="recent">الأحدث</p>
             <h2 data-i18n="recentWorkouts">آخر التمارين</h2>
           </div>
+          <button class="text-link" data-go="historyPage" data-i18n="homeViewAll">عرض السجل</button>
         </div>
-
         <div id="recentList" class="stack empty-state" data-i18n="noWorkouts">
           لم تسجل تمارين بعد. ابدأ بأول تمرين!
         </div>
       </section>
 
-      <section id="workoutPage" class="page">
-        <div class="page-heading">
+      <section id="workoutPage" class="page workout-page">
+        <div class="page-heading workout-heading">
           <p class="eyebrow" data-i18n="trainingLog">سجل التدريب</p>
           <h1 data-i18n="addWorkout">إضافة تمرين</h1>
           <p class="muted" data-i18n="workoutSub">سجّل تفاصيل جلستك للرجوع إليها لاحقاً.</p>
         </div>
 
-        <form id="workoutForm" class="panel form-grid">
-          <div class="field full-field">
-            <label data-i18n="exerciseName">اسم التمرين</label>
-            <input id="exerciseName" required maxlength="70" placeholder="مثال: Bench Press">
-          </div>
+        <form id="workoutForm" class="workout-builder">
+          <section class="panel workout-section">
+            <div class="workout-section-title"><span class="section-icon">01</span><div><b data-i18n="workoutBasics">تفاصيل التمرين</b><small data-i18n="workoutBasicsSub">اختر الحركة وحدد وقت الجلسة.</small></div></div>
+            <div class="field full-field">
+              <label for="exerciseName" data-i18n="exerciseName">اسم التمرين</label>
+              <input id="exerciseName" required maxlength="70" placeholder="مثال: Bench Press" data-i18n-placeholder="exercisePlaceholder">
+            </div>
+            <div class="field">
+              <label for="duration" data-i18n="duration">المدة (دقيقة)</label>
+              <input id="duration" type="number" min="1" max="600" value="45" required>
+            </div>
+            <div class="field">
+              <label for="notes" data-i18n="notes">ملاحظات</label>
+              <input id="notes" maxlength="500" placeholder="اختياري" data-i18n-placeholder="optional">
+            </div>
+          </section>
 
-          <div class="field">
-            <label data-i18n="sets">المجموعات</label>
-            <input id="sets" type="number" min="1" max="30" value="3" required>
-          </div>
+          <section class="panel workout-section">
+            <div class="workout-section-title"><span class="section-icon">02</span><div><b data-i18n="setsDetails">تفاصيل المجموعات</b><small data-i18n="setsDetailsSub">سجّل التكرارات والوزن لكل مجموعة.</small></div></div>
+            <div class="set-table-head"><span data-i18n="setNumber">المجموعة</span><span data-i18n="reps">التكرارات</span><span data-i18n="weight">الوزن (كجم)</span><span></span></div>
+            <div id="setRows" class="set-rows"></div>
+            <button id="addSetBtn" class="btn secondary add-set-btn" type="button"><span>＋</span><span data-i18n="addSet">إضافة مجموعة</span></button>
+            <input id="sets" type="hidden" value="3">
+            <input id="reps" type="hidden" value="10">
+            <input id="weight" type="hidden" value="0">
+          </section>
 
-          <div class="field">
-            <label data-i18n="reps">التكرارات</label>
-            <input id="reps" type="number" min="1" max="200" value="10" required>
+          <div class="workout-submit-row">
+            <p id="workoutMessage" class="message" role="status"></p>
+            <button class="btn primary save-workout-btn" type="submit"><span data-i18n="saveWorkout">حفظ التمرين</span><span>↗</span></button>
           </div>
-
-          <div class="field">
-            <label data-i18n="weight">الوزن (كجم)</label>
-            <input id="weight" type="number" min="0" max="500" step="0.5" value="0">
-          </div>
-
-          <div class="field">
-            <label data-i18n="duration">المدة (دقيقة)</label>
-            <input id="duration" type="number" min="1" max="600" value="45" required>
-          </div>
-
-          <div class="field full-field">
-            <label data-i18n="notes">ملاحظات</label>
-            <textarea id="notes" rows="3" maxlength="500" placeholder="..."></textarea>
-          </div>
-
-          <button class="btn primary full-field" type="submit" data-i18n="saveWorkout">حفظ التمرين</button>
         </form>
-
-        <p id="workoutMessage" class="message"></p>
       </section>
 
       <section id="libraryPage" class="page">

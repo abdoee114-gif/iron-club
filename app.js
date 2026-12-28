@@ -355,6 +355,25 @@ const translations = {
     fitnessCompanion: "رفيقك الرياضي",
     logout: "خروج",
     today: "ابدأ يومك بقوة",
+    homeEyebrow: "مساحتك الرياضية تبدأ من هنا",
+    homeGreeting: "جاهز تحقق إنجاز جديد؟",
+    homeSub: "خطوة صغيرة اليوم تصنع فرقاً مع الاستمرار.",
+    homeToday: "تحدي نفسك اليوم",
+    homeHeroTitle: "قوتك تُبنى<br>جلسة بعد جلسة.",
+    homeHeroSub: "سجّل تمرينك، تابع تقدمك، وخلّي كل إنجاز يقربك من هدفك.",
+    homeStartWorkout: "ابدأ تمرينك",
+    homeYourActivity: "نشاطك الرياضي",
+    homeLiveStats: "يتحدث مع تسجيلاتك",
+    homeWeeklyGoal: "الاستمرارية تصنع الفرق",
+    homeWeeklyTitle: "نشاط هذا الأسبوع",
+    homeWeeklyNote: "سجّل جلساتك الرياضية لمتابعة نشاطك الأسبوعي.",
+    homeShortcuts: "اختصارات",
+    homeExplore: "استكشف IRON CLUB",
+    homeFeatureWorkout: "وثّق مجموعاتك وتكراراتك",
+    homeFeatureLibrary: "تعلّم الحركات الصحيحة",
+    homeFeatureTimer: "نظّم وقت الراحة",
+    homeFeatureEnergy: "افهم نشاطك بصورة تقريبية",
+    homeViewAll: "عرض السجل",
     trainSmart: "تمرّن بذكاء.<br>تابع تقدمك.",
     heroSub: "كل تمرين تسجّله هو خطوة للأمام.",
     logWorkout: "سجّل تمرينك",
@@ -379,6 +398,15 @@ const translations = {
     duration: "المدة (دقيقة)",
     notes: "ملاحظات",
     saveWorkout: "حفظ التمرين",
+    workoutBasics: "تفاصيل التمرين",
+    workoutBasicsSub: "اختر الحركة وحدد وقت الجلسة.",
+    setsDetails: "تفاصيل المجموعات",
+    setsDetailsSub: "سجّل التكرارات والوزن لكل مجموعة.",
+    setNumber: "المجموعة",
+    addSet: "إضافة مجموعة",
+    removeSet: "حذف",
+    exercisePlaceholder: "مثال: ضغط الصدر بالبار",
+    optional: "اختياري",
     learn: "تعلّم الحركة",
     exerciseLibrary: "مكتبة التمارين",
     librarySub: "اختَر تمريناً واقرأ خطوات الأداء الأساسية.",
@@ -471,6 +499,25 @@ const translations = {
     fitnessCompanion: "YOUR FITNESS COMPANION",
     logout: "Log out",
     today: "MAKE TODAY COUNT",
+    homeEyebrow: "YOUR FITNESS SPACE STARTS HERE",
+    homeGreeting: "Ready for a new achievement?",
+    homeSub: "Small steps today make a difference over time.",
+    homeToday: "CHALLENGE YOURSELF TODAY",
+    homeHeroTitle: "Strength is built<br>one session at a time.",
+    homeHeroSub: "Log your workout, track your progress, and let every achievement move you forward.",
+    homeStartWorkout: "Start workout",
+    homeYourActivity: "Your activity",
+    homeLiveStats: "Updates with your logs",
+    homeWeeklyGoal: "CONSISTENCY MAKES THE DIFFERENCE",
+    homeWeeklyTitle: "This week’s activity",
+    homeWeeklyNote: "Log your sessions to follow your weekly activity.",
+    homeShortcuts: "QUICK ACCESS",
+    homeExplore: "Explore IRON CLUB",
+    homeFeatureWorkout: "Record sets and reps",
+    homeFeatureLibrary: "Learn exercise movements",
+    homeFeatureTimer: "Manage your rest time",
+    homeFeatureEnergy: "Get a rough activity estimate",
+    homeViewAll: "View history",
     trainSmart: "Train smart.<br>Track progress.",
     heroSub: "Every logged workout is a step forward.",
     logWorkout: "Log a workout",
@@ -495,6 +542,15 @@ const translations = {
     duration: "Duration (minutes)",
     notes: "Notes",
     saveWorkout: "Save workout",
+    workoutBasics: "Workout details",
+    workoutBasicsSub: "Choose an exercise and set the session duration.",
+    setsDetails: "Set details",
+    setsDetailsSub: "Record reps and weight for every set.",
+    setNumber: "Set",
+    addSet: "Add set",
+    removeSet: "Remove",
+    exercisePlaceholder: "Example: Barbell Bench Press",
+    optional: "Optional",
     learn: "LEARN THE MOVEMENT",
     exerciseLibrary: "Exercise library",
     librarySub: "Choose an exercise and read the basic steps.",
@@ -948,15 +1004,72 @@ async function loadWorkouts() {
   }
 }
 
+/* Workout set builder */
+function addSetRow(reps = 10, weight = 0) {
+  const rows = $("setRows");
+  if (!rows || rows.children.length >= 20) return;
+  const number = rows.children.length + 1;
+  const row = document.createElement("div");
+  row.className = "set-row";
+  row.innerHTML = `
+    <span class="set-index">${String(number).padStart(2, "0")}</span>
+    <input class="set-reps" type="number" min="1" max="200" value="${reps}" required aria-label="${t("reps")}">
+    <input class="set-weight" type="number" min="0" max="500" step="0.5" value="${weight}" aria-label="${t("weight")}">
+    <button class="remove-set-btn" type="button" aria-label="${t("removeSet")}" title="${t("removeSet")}">×</button>
+  `;
+  row.querySelector(".remove-set-btn").addEventListener("click", () => {
+    if (rows.children.length <= 1) return;
+    row.remove();
+    refreshSetRows();
+  });
+  rows.appendChild(row);
+  refreshSetRows();
+}
+
+function refreshSetRows() {
+  const rows = [...$("setRows").children];
+  rows.forEach((row, index) => {
+    row.querySelector(".set-index").textContent = String(index + 1).padStart(2, "0");
+  });
+  $("sets").value = rows.length;
+}
+
+function getSetDetails() {
+  return [...$("setRows").querySelectorAll(".set-row")].map(row => ({
+    reps: Number(row.querySelector(".set-reps").value),
+    weight: Number(row.querySelector(".set-weight").value || 0)
+  }));
+}
+
+function resetSetRows() {
+  $("setRows").innerHTML = "";
+  addSetRow(10, 0);
+  addSetRow(10, 0);
+  addSetRow(10, 0);
+}
+
+$("addSetBtn").addEventListener("click", () => addSetRow());
+resetSetRows();
+
 /* Add Workout */
 $("workoutForm").addEventListener("submit", async e => {
   e.preventDefault();
 
+  const setDetails = getSetDetails();
+  if (!setDetails.length || setDetails.some(x => !Number.isFinite(x.reps) || x.reps < 1)) {
+    setMessage("workoutMessage", t("saveFailed"));
+    return;
+  }
+  const average = key => setDetails.reduce((sum, x) => sum + x[key], 0) / setDetails.length;
+  $("sets").value = setDetails.length;
+  $("reps").value = Math.round(average("reps"));
+  $("weight").value = average("weight");
   const item = {
     name: $("exerciseName").value.trim(),
-    sets: Number($("sets").value),
-    reps: Number($("reps").value),
-    weight: Number($("weight").value || 0),
+    sets: setDetails.length,
+    reps: Math.round(average("reps")),
+    weight: average("weight"),
+    setsDetails: setDetails,
     duration: Number($("duration").value),
     notes: $("notes").value.trim(),
     createdAtIso: new Date().toISOString()
@@ -976,9 +1089,8 @@ $("workoutForm").addEventListener("submit", async e => {
     );
 
     $("workoutForm").reset();
-    $("sets").value = 3;
-    $("reps").value = 10;
     $("duration").value = 45;
+    resetSetRows();
 
     setMessage("workoutMessage", t("saved"), true);
     renderWorkouts();
@@ -1001,9 +1113,8 @@ $("workoutForm").addEventListener("submit", async e => {
     );
 
     $("workoutForm").reset();
-    $("sets").value = 3;
-    $("reps").value = 10;
     $("duration").value = 45;
+    resetSetRows();
 
     setMessage("workoutMessage", t("saved"), true);
 
@@ -1092,6 +1203,7 @@ function renderWorkouts() {
               }
             </small>
 
+            ${Array.isArray(w.setsDetails) && w.setsDetails.length ? `<small>${w.setsDetails.map((x, i) => `${i + 1}: ${Number(x.reps) || 0} × ${Number(x.weight) || 0} ${t("kg")}`).join("  ·  ")}</small>` : ""}
             ${w.notes ? `<small>${escapeHtml(w.notes)}</small>` : ""}
           </div>
 
@@ -1149,6 +1261,10 @@ function renderWorkouts() {
   });
 
   $("weekCount").textContent = week.length;
+  const progressCount = $("weekProgressCount");
+  const progressBar = $("weekProgressBar");
+  if (progressCount) progressCount.textContent = week.length;
+  if (progressBar) progressBar.style.width = `${Math.min(100, (week.length / 4) * 100)}%`;
 
   $("totalMinutes").textContent = workouts.reduce(
     (sum, w) => sum + (Number(w.duration) || 0),
